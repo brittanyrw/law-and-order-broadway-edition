@@ -98,5 +98,14 @@ export default {
             console.error('Error getting repeat characters:', error);
             throw error;
         }
+    },
+    async getSuperlatives() {
+        try {
+            const response = await api.get('/stats/superlatives');
+            return response.data;
+        } catch (error) {
+            console.error('Error getting superlatives:', error);
+            throw error;
+        }
     }
 };

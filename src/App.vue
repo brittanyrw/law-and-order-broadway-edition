@@ -56,6 +56,8 @@
 
     <TotalStats />
 
+    <SuperlativesRow />
+
     <TopActors />
 
     <TimelineChart />
@@ -71,6 +73,7 @@
     <BarChart />
 
     <CrimeShowStats />
+    
   </div>
 </template>
 
@@ -85,6 +88,7 @@ import MultipleActors from "./components/stats/MultipleActors.vue";
 import CharacterTypeStats from "./components/stats/CharacterTypeStats.vue";
 import TimelineChart from "./components/stats/TimelineChart.vue";
 import BarChart from "./components/stats/BarChart.vue";
+import SuperlativesRow from "./components/stats/SuperlativesRow.vue";
 
 const imageMap = {
   quote: new URL("@/assets/quote-right-solid.svg", import.meta.url).href,

@@ -20,6 +20,13 @@ export function useActorStats() {
     yearlyStats: {}
   })
   const multipleActorEpisodes = ref([])
+  const superlatives = ref({
+    mostBroadwayCredits: null,
+    longestSpan: null,
+    topCrossoverActor: null,
+    chameleonActor: null,
+    mostBroadwayPackedEpisode: null
+  })
   
   const timelineStats = computed(() => {
     if (!showSpecificStats.value?.yearlyStats) {
@@ -74,19 +81,22 @@ export function useActorStats() {
       averageEpisodesPerActor.value = stats.averageEpisodesPerActor;
       totalEpisodes.value = stats.totalEpisodes;
 
-      const [actors, crimeShows, crimeShowActors, showStats, multipleActors, characterTypes, repeatChars] = await Promise.all([
+      const [actors, crimeShows, crimeShowActors, showStats, multipleActors, characterTypes, repeatChars, superlativeStats] = await Promise.all([
         api.getTopActors(),
         api.getTopCrimeShows(),
         api.getTopCrimeShowActors(),
         api.getShowSpecificStats(),
         api.getMultipleActorEpisodes(),
         api.getCharacterTypeStats(),
-        api.getRepeatCharacters()
+        api.getRepeatCharacters(),
+        api.getSuperlatives()
       ]);
 
       multipleActorEpisodes.value = multipleActors;
+      console.log('multipleActorEpisodes response:', multipleActors);
       characterTypeStats.value = characterTypes;
       repeatCharacters.value = repeatChars;
+      superlatives.value = superlativeStats;
 
       topLawAndOrderActors.value = actors.map(actor => ({
         name: actor.name,
@@ -132,6 +142,7 @@ export function useActorStats() {
     characterTypeStats,
     repeatCharacters,
     totalBroadwayActors,
+    superlatives,
     loading,
     error,
     
